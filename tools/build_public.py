@@ -26,6 +26,6 @@ rep('<aside id="notes" class="notes-p" hidden', '<aside id="notes" class="notes-
 rep('.proto{display:none!important;', '#notes,#idx,#scn,.notes-p,.drawer{display:none!important}\n.proto{display:none!important;')
 # 6. En el dominio propio, el icono se sirve como archivo (mejor caché)
 import re as _re
-s = _re.sub(r'<link rel="icon" type="image/svg\+xml" href="data:[^"]+">', '<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/svg+xml" href="/favicon.svg">', s, count=1)
+s = _re.sub(r'<link rel="icon" type="image/svg\+xml" href="data:[^"]+">', '<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">\n<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n<link rel="manifest" href="/site.webmanifest">', s, count=1)
 (root / 'index.html').write_text(s, encoding='utf-8')
 print('index.html generado')

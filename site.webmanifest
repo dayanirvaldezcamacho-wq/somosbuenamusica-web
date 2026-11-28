@@ -1,0 +1,22 @@
+{
+ "name": "Somos Buena Música",
+ "short_name": "Buena Música",
+ "start_url": "/",
+ "display": "browser",
+ "background_color": "#F6E3CD",
+ "theme_color": "#003B3A",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

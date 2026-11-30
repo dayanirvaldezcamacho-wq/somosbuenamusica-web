@@ -1190,12 +1190,18 @@ main.formbg{background-color:var(--crema);background-image:var(--yute-l);backgro
 .mtag.info:hover{scale:1;background:var(--verde)}
 @container site (max-width:520px){.mtag.info{display:none}}
 .est-c{scroll-margin-top:calc(var(--top,0px) + 160px)}
-.est-img{grid-column:1 / -1;display:block;margin:-26px -26px 4px;border-radius:22px 22px 0 0;overflow:hidden}
+.est-c.c-verde{--c:var(--verde);--cf:var(--crema)}
+.est-c.c-agua{--c:var(--agua);--cf:var(--verde)}
+.est-ic.i-verde{--ib:var(--crema);--ii:var(--verde)}
+.est-c.c-verde .est-ic{--ib:var(--crema);--ii:var(--verde)}
+.est-c.c-agua .est-ic{--ib:var(--crema);--ii:var(--verde)}
+.est-c.has-img{overflow:hidden;padding-top:0}
+.est-img{grid-column:1 / -1;display:block;margin:0 -26px 4px;border-radius:0;overflow:hidden}
 .est-img img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:scale .3s cubic-bezier(.3,1.6,.5,1)}
 .est-img:hover img{scale:1.04}
 .est-sv a{color:inherit}
 .est-sv{margin:18px 0 0;display:flex;gap:8px;align-items:center;font-weight:700}
-@container site (max-width:760px){.est{grid-template-columns:minmax(0,1fr);gap:16px}.est-c{padding:20px;rotate:0deg!important}.est-c h3{font-size:24px}.est-ic{width:60px;height:60px}.est-img{margin:-20px -20px 4px}.safe{align-items:flex-start;padding:16px}}
+@container site (max-width:760px){.est{grid-template-columns:minmax(0,1fr);gap:16px}.est-c{padding:20px;rotate:0deg!important}.est-c h3{font-size:24px}.est-ic{width:60px;height:60px}.est-img{margin:0 -20px 4px}.safe{align-items:flex-start;padding:16px}}
 /* Artistas incógnito */
 .inc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
 .inc-c{aspect-ratio:3/4;border-radius:20px;background:var(--bg);color:var(--fg);display:grid;grid-template-rows:1fr auto;overflow:hidden;box-shadow:0 8px 18px rgba(0,59,58,.2);background-image:var(--yute);background-size:260px;background-blend-mode:multiply;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
@@ -1919,7 +1925,7 @@ const ESTACIONES=[
  {id:'colmadito',n:'El Colmadito',c:'naranja',ill:DOMINO,img:'colmadito',d:'El corazón del festival.',it:['Bebidas frías, con y sin alcohol, y agua','Snacks de mostrador','Merch oficial, vasos y termos reutilizables','Mesas y sillas para dominó, parchís y cartas']},
  {id:'mercadito',n:'El Mercadito',c:'crema',ii:'rojo',ill:ic('guira'),img:'mercadito',d:'Lo hecho aquí, para llevar.',it:['Artesanía dominicana: muñecas sin rostro, maracas y cerámica','Comida de negocios locales','Artesanos y emprendedores']},
  {id:'fotos',n:'Cabina de fotos',c:'agua',ill:ic('sol'),img:'cabina-fotos',d:'Llévate el recuerdo.',it:['Cabina con cortina para posar a gusto','Fotos impresas al momento','Junto a un punto de reciclaje']},
- {id:'banos',n:'Baños',c:'verde',ill:ic('sol'),img:'banos',d:'Para todo el público.',it:['Baño para hombres','Baño para mujeres','Baño accesible para personas en silla de ruedas']}];
+ {id:'banos',n:'Baños',c:'crema',ii:'agua',ill:ic('sol'),img:'banos',d:'Para todo el público.',it:['Baño para hombres','Baño para mujeres','Baño accesible para personas en silla de ruedas']}];
 function hm(h){const [H,M]=h.split(':').map(Number);const h12=((H+11)%12)+1;return {t:`${h12}:${String(M).padStart(2,'0')}`,s:H<12?'a. m.':'p. m.',min:H*60+M}}
 function progNow(){if(S.fest!=='en-curso')return -1;const d=new Date();const now=d.getHours()*60+d.getMinutes();let k=-1;PROGRAMA.forEach((x,i)=>{if(hm(x.h).min<=now)k=i});return now<hm(PROGRAMA[PROGRAMA.length-1].h).min?k:-1}
 const MAPA=[

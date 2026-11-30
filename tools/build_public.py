@@ -24,6 +24,8 @@ rep("const notesOpen=S.notesOpen==null?window.innerWidth>1300:S.notesOpen;", "co
 rep('body{background:#2a2a28;', 'body{background:#F6E3CD;')
 rep('<aside id="notes" class="notes-p" hidden', '<aside id="notes" class="notes-p" hidden inert')
 rep('.proto{display:none!important;', '#notes,#idx,#scn,.notes-p,.drawer{display:none!important}\n.proto{display:none!important;')
+# 7. Direcciones legibles (/el-festival) en vez de #p03
+rep('<script>\nconst PATHMODE=false;', '<script>\nconst PATHMODE=true;')
 # 6. En el dominio propio, el icono se sirve como archivo (mejor caché)
 import re as _re
 s = _re.sub(r'<link rel="icon" type="image/svg\+xml" href="data:[^"]+">', '<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">\n<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n<link rel="manifest" href="/site.webmanifest">', s, count=1)

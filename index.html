@@ -1553,6 +1553,7 @@ main .wrap:empty{display:block;height:24px}
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 
 <script>
+const PATHMODE=true;
 /* =========================================================
    PROTOTIPO · AQUÍ SOMOS BUENA MÚSICA · media fidelidad
    Todo es simulación: no hay base de datos, autenticación ni pagos reales.
@@ -1592,7 +1593,7 @@ const POSTS=[
  {id:4,cat:'festival',t:'Cómo obtener tu boleta gratuita en tres pasos',x:'La boleta no tiene costo: reserva tu cupo y nos ayuda a prever la asistencia.'},
  {id:5,cat:'cultura',t:'Escenas musicales fuera de la capital',x:'Artistas de Santiago, el Este y el Sur que amplían el mapa sonoro del país.'},
  {id:6,cat:'novedades',t:'Lo que sabemos de la ubicación del festival',x:'Estado de la selección del espacio y cuándo se anunciará el lugar definitivo.'}];
-const MERCH=(location.pathname.startsWith('/admin')?'/':'')+'assets/merch/';
+const MERCH=(PATHMODE||location.pathname.startsWith('/admin')?'/':'')+'assets/merch/';
 const TALLAS=['S','M','L','XL'];
 const COLIMG={'Ámbar':'ambar','Rojo':'rojo','Turquesa':'turquesa','Verde petróleo':'verde'};
 /* Precios en pesos dominicanos: sugeridos, pendientes de confirmar por la organización. */
@@ -1623,7 +1624,7 @@ const PRODUCTS=[
  {id:112,n:'Pines de instrumentos',cat:'Recuerdos',p:150,d:'Pines con los instrumentos del festival. Precio por unidad. Elige los números de los pines que quieres.',img:'pines',v:{'Número':Array.from({length:22},(_,i)=>'N.º '+(i+1))},st:{},def:50},
  {id:113,n:'Parches bordados',cat:'Recuerdos',p:250,d:'Parches bordados con los instrumentos del festival. Precio por unidad. Elige los números de los parches que quieres.',img:'parches',v:{'Número':Array.from({length:22},(_,i)=>'N.º '+(i+1))},st:{},def:50}];
 function pimgKey(p,color){return p.v.Color?p.img+'-'+COLIMG[color||p.v.Color[0]]:p.img}
-const RDIR=(location.pathname.startsWith('/admin')?'/':'')+'assets/renders/';
+const RDIR=(PATHMODE||location.pathname.startsWith('/admin')?'/':'')+'assets/renders/';
 const RENDERS=[
  {k:'vista-aerea',n:'Vista aérea del recinto',d:'La Tarima al fondo de la explanada, las velas de colores que dan sombra, El Colmadito, El Mercadito y la entrada, dentro de la Fortaleza Ozama.'},
  {k:'entrada',n:'La entrada',d:'Arco de bienvenida con mesas de registro y vallas para ordenar la fila. Desde aquí se ven El Colmadito, los baños y una de las cabinas de fotos.'},
@@ -2608,6 +2609,26 @@ function gate(req,route){  if(req==='equipo')return 'e03';
  return null}
 
 /* ---------------- Construcción y pintado ---------------- */
+
+/* Direcciones legibles en la web pública (somosbuenamusica.com/el-festival). El prototipo usa #. */
+const SLUG={"p01": "inicio", "p02": "sobre-el-proyecto", "p03": "el-festival", "p04": "calendario", "p05": "asi-sera-el-festival", "p06": "artistas", "p07": "preguntas-frecuentes", "p08": "contacto", "p09": "legales", "s01": "iniciar-sesion", "s02": "registro", "s03": "recuperar-contrasena", "s04": "nueva-contrasena", "b01": "boleta", "b02": "boleta/lista", "b03": "mi-boleta", "c01": "blog", "c04": "blog/categoria", "c02": "blog/articulo", "c03": "blog/artista", "c05": "galeria", "c06": "galeria/subir", "t01": "tienda", "t02": "tienda/producto", "t03": "carrito", "t04": "compra/datos", "t05": "compra/entrega", "t06": "compra/pago", "t07": "compra/confirmada", "t08": "mi-cuenta/pedido", "ar01": "para-artistas", "ar02": "para-artistas/registro", "ar03": "panel-artista", "ar04": "panel-artista/perfil", "ar05": "postulacion", "ar06": "postulacion/recibida", "ar07": "postulacion/estado", "ar08": "lista-de-espera", "ar09": "convocatorias", "u01": "mi-cuenta", "u02": "mi-cuenta/datos", "u03": "mi-cuenta/boletas", "u04": "mi-cuenta/pedidos", "u05": "mi-cuenta/actividad", "u06": "mi-cuenta/notificaciones", "u07": "mi-cuenta/configuracion", "e01": "pagina-no-encontrada", "e02": "error", "e03": "sin-permiso"};
+const SLUG_INV=Object.fromEntries(Object.entries(SLUG).map(([k,v])=>[v,k]));
+function toPath(r){const p=parse(r);const sl=SLUG[p.base];if(!sl)return '/'+r;return '/'+sl+(p.param?'/'+p.param.split('/').map(encodeURIComponent).join('/'):'')}
+function fromPath(path){let x='';try{x=decodeURIComponent(path)}catch(e){x=path}x=x.replace(/^\/+|\/+$/g,'');if(!x)return 'p01';const parts=x.split('/');
+ for(let n=parts.length;n>0;n--){const k=parts.slice(0,n).join('/').toLowerCase();if(SLUG_INV[k]){const rest=parts.slice(n).join('/');return SLUG_INV[k]+(rest?'-'+rest:'')}}return 'e01'}
+function curRoute(){return PATHMODE?fromPath(location.pathname):((location.hash||'').slice(1)||'p01')}
+function setRoute(r,replace){if(PATHMODE){const u=toPath(r);if(location.pathname!==u)history[replace?'replaceState':'pushState'](null,'',u)}else if(replace){try{history.replaceState(null,'','#'+r)}catch(e){}}else location.hash=r}
+function routeHref(h){const r=h.slice(1);const b=parse(r).base;return SLUG[b]?toPath(r):null}
+function fixLinks(root){if(!PATHMODE)return;(root||document).querySelectorAll('a[href^="#"]').forEach(a=>{const u=routeHref(a.getAttribute('href'));if(u)a.setAttribute('href',u)})}
+if(PATHMODE){
+ if(location.hash&&location.hash.length>1){const u=routeHref(location.hash);if(u)history.replaceState(null,'',u)}
+ else if(location.pathname==='/'||location.pathname==='/index.html')history.replaceState(null,'','/inicio'+location.search);
+ document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target||a.hasAttribute('download'))return;
+  let h=a.getAttribute('href');if(h.startsWith('#')){const u=routeHref(h);if(!u)return;h=u}
+  if(!h.startsWith('/')||h.startsWith('//')||h.startsWith('/admin')||/\.[a-z0-9]{2,5}$/i.test(h))return;
+  e.preventDefault();if(location.pathname!==h)history.pushState(null,'',h);window.onNav()});
+ window.addEventListener('popstate',()=>window.onNav());
+}
 function parse(h){h=(h||'').replace(/^#/,'')||'p01';const i=h.indexOf('-');return i<0?{base:h,param:null,full:h}:{base:h.slice(0,i),param:h.slice(i+1),full:h}}
 const FORMBG=['s01','s02','s03','s03-enviado','s04','b01','c06','p08','t04','t05','t06','ar02','ar04','ar05','u02','u07'];
 function build(full){const r=parse(full);let sc=SCREENS[r.full]||SCREENS[r.base];if(!sc){sc=SCREENS.e01}
@@ -2620,15 +2641,15 @@ function build(full){const r=parse(full);let sc=SCREENS[r.full]||SCREENS[r.base]
  const html=lay==='checkout'?coHeader()+`<main id="main" tabindex="-1"${FORMBG.includes(r.base)?' class="formbg"':''}>${flash}${out}</main>`:lay==='admin'?admHeader()+`<main id="main" tabindex="-1"${FORMBG.includes(r.base)?' class="formbg"':''}>${flash}${out}</main>`:header()+`<main id="main" tabindex="-1"${FORMBG.includes(r.base)?' class="formbg"':''}>${flash}${out}</main>`+footer();
  return {html,sc:cur.sc,r}}
 let lastRoute=null;
-function render(){let h=(location.hash||'').slice(1)||'p01';let b;
- for(let i=0;i<8;i++){b=build(h);if(b.redirect){h=b.redirect;try{history.replaceState(null,'','#'+h)}catch(e){}continue}break}
+function render(){let h=curRoute();let b;
+ for(let i=0;i<8;i++){b=build(h);if(b.redirect){h=b.redirect;setRoute(h,1);continue}break}
  if(b.redirect)b=build('e01');
  const site=document.getElementById('site');const changed=lastRoute!==h;
  site.innerHTML=b.html;UI.flash=null;if(changed){const mm=site.querySelector('main');if(mm)mm.classList.add('enter')}
  if(changed){if(lastRoute&&!/^s0/.test(lastRoute))UI.prevRoute=lastRoute;window.scrollTo(0,0);lastRoute=h;if(UI.anchor){const el=document.getElementById(UI.anchor);if(el)setTimeout(()=>el.scrollIntoView(),30)}}
  UI.anchor=null;
  if(UI.refocus){const el=document.getElementById(UI.refocus);if(el)el.focus({preventScroll:true});UI.refocus=null}
- chrome(b);revealSetup()}
+ chrome(b);revealSetup();fixLinks()}
 
 const SITE_NAME='Somos Buena Música';
 const SEO={
@@ -2650,7 +2671,7 @@ function applySeo(b){const sc=b.sc,k=sc.key||'',base=(b.r&&b.r.base)||k;const pr
  const h1=document.querySelector('#site main h1');const e=SEO[base];
  const t=e?(base==='p01'?e[0]:e[0]+' · '+SITE_NAME):((h1&&h1.textContent.trim())||sc.t)+' · '+SITE_NAME;
  const lp=document.querySelector('#site main .lead, #site main .prose p, #site main h1 ~ p');const lt=lp?lp.textContent.trim().replace(/\s+/g,' '):'';const d=e?e[1]:(lt.length>40&&!/^\[/.test(lt)?(lt.length>158?lt.slice(0,155).replace(/\s\S*$/,'')+'…':lt):SEO.p01[1]);
- document.title=t;document.documentElement.lang='es-DO';setMeta('description',d);setMeta('robots',priv?'noindex, nofollow':'index, follow');setMeta('og:title',t,1);setMeta('og:description',d,1)}
+ document.title=t;document.documentElement.lang='es-DO';setMeta('description',d);setMeta('robots',priv?'noindex, nofollow':'index, follow');setMeta('og:title',t,1);setMeta('og:description',d,1);if(PATHMODE){const cu='https://somosbuenamusica.com'+toPath(curRoute());let l=document.querySelector('link[rel=canonical]');if(!l){l=document.createElement('link');l.rel='canonical';document.head.appendChild(l)}l.href=cu;setMeta('og:url',cu,1)}}
 
 /* Respaldo de animaciones al desplazar para navegadores sin animation-timeline */
 const RV_SEL='.band .sec-h,.band .statement,.band .g>*,.band .rgrid>a,.band .cal,.band .tix,.band .tiles,.band .convo>div:first-child,.band .about-art,.ftr-big';
@@ -2717,7 +2738,7 @@ function validate(f){let bad=[];f.querySelectorAll('.fld.bad').forEach(x=>x.clas
 /* ---------------- Acciones ---------------- */
 let toastT;
 function toast(msg,acts=''){const t=document.getElementById('toast');if(!t)return;t.innerHTML=`<span>${msg}</span>${acts}`;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},5000)}
-function go(r){if(location.hash==='#'+r)render();else location.hash=r}
+function go(r){if(curRoute()===r)render();else{setRoute(r);if(PATHMODE)window.onNav()}}
 function loginAs(role,email,name){if(role==='equipo')role='asistente';S.role=role;S.email=email;S.name=name;if(role==='artista'&&profPct()<50){} const p=S.pending;S.pending=null;UI={};save();go(p||homeFor())}
 function nameFromEmail(e){const l=e.split('@')[0].replace(/[._-]+/g,' ').replace(/\b(artista|equipo)\b/g,'').trim();return (l?l.replace(/\b\w/g,c=>c.toUpperCase()):'Persona')}
 const ACT={
@@ -2857,7 +2878,8 @@ function boot(){
   if(el.dataset.save==='prof'){const f=el.closest('form');clearTimeout(window.__as);window.__as=setTimeout(()=>{profFromForm(f);save();UI.saved=fmtT(Date.now());const s=document.getElementById('autosave');if(s)s.textContent='Borrador guardado · '+UI.saved},800)}});
  document.addEventListener('submit',e=>{const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();if(!validate(f))return;const fd=new FormData(f);const d={};for(const [k,v] of fd.entries())d[k]=v;FORMS[f.dataset.form](f,d)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){['idx','scn'].forEach(x=>{document.getElementById(x).hidden=true;document.getElementById('b-'+x).setAttribute('aria-expanded','false')});if(UI.menu){UI.menu=false;render()}}});
- window.addEventListener('hashchange',()=>{UI.menu=false;['loginErr','s02err','ar2err','b01err','comOk','comErr','addErr','payErr','coChoice','conf','cancelB','delC','rep','p4ok','p4err','u2ok','u7ok','admConf','nst','acc','upErr','fotoErr','p08ok','p08err','moreErr','delAcc','a5err'].forEach(k=>delete UI[k]);render()});
+ function onNav(){UI.menu=false;['loginErr','s02err','ar2err','b01err','comOk','comErr','addErr','payErr','coChoice','conf','cancelB','delC','rep','p4ok','p4err','u2ok','u7ok','admConf','nst','acc','upErr','fotoErr','p08ok','p08err','moreErr','delAcc','a5err'].forEach(k=>delete UI[k]);render()}
+window.onNav=onNav;window.addEventListener('hashchange',onNav);
  setInterval(()=>{document.querySelectorAll('[data-cd]').forEach(el=>{const t=+el.dataset.cd;if(t<=Date.now()&&['proximo','cero','definida'].includes(S.fest)){S.fest='en-curso';S.festAt=Date.now()+2*36e5;save();render()}else tickCd(el,t)});
   document.querySelectorAll('[data-until]').forEach(el=>{el.disabled=Date.now()<+el.dataset.until;const s=Math.ceil((+el.dataset.until-Date.now())/1000);el.textContent=s>0?`Reenviar enlace (${s} s)`:'Reenviar enlace'})},1000);
  render();if(isMob())playIntro()}

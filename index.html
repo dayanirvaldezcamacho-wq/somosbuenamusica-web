@@ -428,6 +428,19 @@ details.acc .ans{padding-bottom:20px;color:var(--mut);max-width:70ch}
 .pillar:hover .pi .ill{animation:wob .8s ease-in-out}
 .rgrid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:16px}
 .rgrid a{display:block;text-decoration:none;min-width:0;border-radius:var(--orgc);transition:translate .2s cubic-bezier(.3,1.6,.5,1),rotate .2s,box-shadow .2s}
+.rgrid{grid-template-rows:repeat(3,minmax(0,1fr))!important}
+.rgrid a:first-child{grid-row:span 3!important}
+.rcard{position:relative;overflow:hidden;background:var(--verde);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.rcard img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
+.rgrid a:first-child img{aspect-ratio:auto;min-height:100%}
+.rcap{position:absolute;left:12px;bottom:12px;background:var(--crema);color:var(--verde);font-weight:800;font-size:15px;line-height:1.1;padding:7px 12px;border-radius:999px;box-shadow:3px 3px 0 var(--verde);rotate:-2deg}
+.rview{margin:16px 0 0;border-radius:var(--orgc);overflow:hidden;background:var(--verde)}
+.rview img{display:block;width:100%;height:auto;aspect-ratio:1722/913}
+.rthumbs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:20px}
+.rthumbs a{display:block;border-radius:14px;overflow:hidden;outline-offset:3px}
+.rthumbs a[aria-current=true]{outline:4px solid var(--naranja)}
+.rthumbs img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+@container site (max-width:760px){.rthumbs{display:flex;overflow-x:auto;gap:8px;padding:4px 4px 10px}.rthumbs a{flex:0 0 96px}.rgrid a:first-child img{aspect-ratio:16/9;min-height:0}.rcard img{aspect-ratio:16/9;height:auto}}
 .rgrid a .art{height:100%;min-height:180px}
 .rgrid a:first-child{grid-row:span 2}
 .rgrid a:first-child .art{min-height:380px}
@@ -1159,8 +1172,12 @@ main.formbg{background-color:var(--crema);background-image:var(--yute-l);backgro
 .safe>.ill{flex:none;width:52px;height:52px;padding:10px;border-radius:50%;background:var(--verde);color:var(--naranja);rotate:-8deg}
 .safe .al-t{font-family:var(--fd);font-weight:700;text-transform:uppercase;font-size:20px;margin:0 0 2px;color:var(--verde)}
 .safe p{margin:0;color:var(--verde)}
+.est-img{grid-column:1 / -1;display:block;margin:-26px -26px 4px;border-radius:22px 22px 0 0;overflow:hidden}
+.est-img img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:scale .3s cubic-bezier(.3,1.6,.5,1)}
+.est-img:hover img{scale:1.04}
+.est-sv a{color:inherit}
 .est-sv{margin:18px 0 0;display:flex;gap:8px;align-items:center;font-weight:700}
-@container site (max-width:760px){.est{grid-template-columns:minmax(0,1fr);gap:16px}.est-c{padding:20px;rotate:0deg!important}.est-c h3{font-size:24px}.est-ic{width:60px;height:60px}.safe{align-items:flex-start;padding:16px}}
+@container site (max-width:760px){.est{grid-template-columns:minmax(0,1fr);gap:16px}.est-c{padding:20px;rotate:0deg!important}.est-c h3{font-size:24px}.est-ic{width:60px;height:60px}.est-img{margin:-20px -20px 4px}.safe{align-items:flex-start;padding:16px}}
 /* Artistas incógnito */
 .inc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
 .inc-c{aspect-ratio:3/4;border-radius:20px;background:var(--bg);color:var(--fg);display:grid;grid-template-rows:1fr auto;overflow:hidden;box-shadow:0 8px 18px rgba(0,59,58,.2);background-image:var(--yute);background-size:260px;background-blend-mode:multiply;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
@@ -1561,7 +1578,17 @@ const PRODUCTS=[
  {id:112,n:'Pines de instrumentos',cat:'Recuerdos',p:150,d:'Pines con los instrumentos del festival. Precio por unidad. Elige los números de los pines que quieres.',img:'pines',v:{'Número':Array.from({length:22},(_,i)=>'N.º '+(i+1))},st:{},def:50},
  {id:113,n:'Parches bordados',cat:'Recuerdos',p:250,d:'Parches bordados con los instrumentos del festival. Precio por unidad. Elige los números de los parches que quieres.',img:'parches',v:{'Número':Array.from({length:22},(_,i)=>'N.º '+(i+1))},st:{},def:50}];
 function pimgKey(p,color){return p.v.Color?p.img+'-'+COLIMG[color||p.v.Color[0]]:p.img}
-const RENDERS=['Render: escenario principal','Render: zona de stands','Render: área del público','Render: acceso y circulación','Render: vista aérea del recinto'];
+const RDIR=(location.pathname.startsWith('/admin')?'/':'')+'assets/renders/';
+const RENDERS=[
+ {k:'vista-aerea',n:'Vista aérea del recinto',d:'La Tarima al fondo de la explanada, las velas de colores que dan sombra, El Colmadito, El Mercadito y la entrada, dentro de la Fortaleza Ozama.'},
+ {k:'entrada',n:'La entrada',d:'Arco de bienvenida con mesas de registro y vallas para ordenar la fila. Desde aquí se ven El Colmadito, los baños y la cabina de fotos.'},
+ {k:'tarima',n:'La Tarima',d:'El escenario principal, con sonido, luces y la marca del festival. El público lo disfruta desde la grama.'},
+ {k:'colmadito',n:'El Colmadito',d:'Bebidas y merch oficial en el mostrador, con mesas y sillas para sentarse a compartir.'},
+ {k:'mercadito',n:'El Mercadito',d:'Puestos de artesanía dominicana, como muñecas sin rostro, maracas y cerámica, y de comida local.'},
+ {k:'cabina-fotos',n:'Cabina de fotos',d:'Cabina con cortina roja para llevarte el recuerdo del festival, junto a un punto de reciclaje.'},
+ {k:'banos',n:'Baños',d:'Baños para hombres, para mujeres y accesibles para personas en silla de ruedas.'}];
+const RN=RENDERS.length;
+function rimg(r,sm,eager){return `<img src="${RDIR}${r.k}${sm?'-sm':''}.webp" alt="${esc(r.n)}: ${esc(r.d)}" width="${sm?800:1600}" height="${sm?424:848}" loading="${eager?'eager':'lazy'}" decoding="async">`}
 const ADM_APPS=[];
 const APPST={
  'ninguna':['Sin postulación','dash','Aún no te has postulado a este festival.'],
@@ -1811,7 +1838,7 @@ def('p01',{m:'Sitio público',c:'P01',t:'Inicio (landing)',f:'F01 · F02 · F03 
  </div>${heroArt()}</div></section>${ribbons()}
  ${sec('sobre','Si suena <span style="white-space:nowrap"><em class="hl">dominicano</em>,</span> tiene escenario aquí',`<div class="about"><p class="lead">Merengue, bachata, palo, son, jazz, rock o música urbana. Aquí Somos Buena Música es un festival gratuito para descubrir artistas independientes y emergentes y celebrar la diversidad musical del país.</p>${aboutArt()}</div><div class="g g3 pillars">${[['Qué es','Una iniciativa de festivales gratuitos que combina una plataforma web, contenido multimedia y experiencias presenciales.','sol'],['Qué propone','Abrir escenarios a artistas independientes y emergentes, y facilitar que el público descubra nuevas propuestas.','mic'],['Qué puedes esperar','Presentaciones en vivo de géneros diversos, espacios para conocer a los artistas y entrada sin costo.','bongos']].map(x=>`<div class="pillar"><span class="pi">${ic(x[2])}</span><h3>${x[0]}</h3><p class="muted">${x[1]}</p></div>`).join('')}</div><div class="btnrow" style="margin-top:40px">${btn('Conoce el proyecto',{href:'p02',k:'sec'})}</div>`,{kick:'Sobre el proyecto'})}
  ${sec('participa','¿Haces música? <em class="hl">Postúlate</em>',`<div class="convo"><div class="stack lg"><p class="lead">Buscamos artistas independientes y emergentes de todos los géneros. Crea tu perfil artístico y envía tu propuesta para el festival en la Fortaleza Ozama.</p><div>${convChip()}</div><div class="btnrow">${btn('Conocer la convocatoria',{href:'ar01'})}${btn('Requisitos',{href:'ar01-requisitos',k:'sec'})}</div></div>${tilesArt()}</div>`,{kick:'Para artistas',cls:'t-verde',wave:'crema'})}
- ${sec('renders','Así será el <em class="hl">festival</em>',`<div class="rgrid">${RENDERS.map((r,i)=>`<a href="#p05-${i+1}" aria-label="Ampliar ${r}">${ph('Espacio reservado para '+r.toLowerCase())}</a>`).join('')}</div><p class="tiny" style="margin-top:16px">Representación conceptual en la Fortaleza Ozama; el montaje final puede variar. Pulsa una imagen para ampliarla.</p>`,{kick:'Visualización',cls:'t-naranja',wave:'verde'})}
+ ${sec('renders','Así será el <em class="hl">festival</em>',`<div class="rgrid">${RENDERS.map((r,i)=>`<a href="#p05-${i+1}" class="rcard" aria-label="Ampliar: ${esc(r.n)}">${rimg(r,i>0)}<span class="rcap">${esc(r.n)}</span></a>`).join('')}</div><p class="tiny" style="margin-top:16px">Representación conceptual en la Fortaleza Ozama; el montaje final puede variar. Pulsa una imagen para ampliarla.</p>`,{kick:'Visualización',cls:'t-naranja',wave:'verde'})}
  ${sec('artistas','Artistas <em class="hl">invitados</em>',(isOn('vacio')||!ARTISTS.length)?emptyBox('Cartel por anunciar','Pronto presentaremos a los artistas del festival.',btn('Participa como artista',{href:'ar01',k:'sec'})):`<div class="g g4">${ARTISTS.map(a=>posterCard(a,1)).join('')}</div>`,{kick:'Cartel',more:(isOn('vacio')||!ARTISTS.length)?'':`<a class="lnk" href="#p06">Ver todo el cartel</a>`,wave:'naranja'})}
  ${cdSection()}
  ${ed?'':sec('boleta','Tu boleta es <em class="hl">gratis</em>',`<div class="tix"><div class="tix-l t-verde"><ol class="steps3"><li><b>Crea tu cuenta</b><span class="muted">Solo nombre, correo y contraseña.</span></li><li><b>Confirma tu boleta</b><span class="muted">Precio RD$0. No se te pedirá ningún pago.</span></li><li><b>Preséntala en el acceso</b><span class="muted">Desde la pantalla de tu teléfono, en la Fortaleza Ozama.</span></li></ol></div><div class="tix-r t-rojo" aria-hidden="true">${ic('sol')}<span class="p">RD$0</span><span class="s">Gratis</span></div></div><div class="stack" style="margin-top:44px;max-width:680px">${boletaMsg()}<div class="btnrow">${boletaCTA()}</div><p class="tiny">La boleta reserva tu cupo y nos ayuda a calcular la asistencia prevista. Una boleta por persona.</p></div>`,{kick:'Boleta simbólica',wave:'verde'})}
@@ -1843,7 +1870,7 @@ function faqItem(x){return `<details class="acc"><summary>${x[0]}</summary><p cl
 
 def('p02',{m:'Sitio público',c:'P02',t:'Sobre el proyecto',f:'F02',n:['Explica qué es, propósito, qué propone, experiencia esperada y por qué participar (público y artistas).','Contenido basado en la documentación del proyecto; los textos finales los redacta el equipo.','Cierra con dos acciones: obtener boleta y participar como artista.'],
  r(){return `<div class="wrap">${crumbs([['p01','Inicio'],['','Sobre el proyecto']])}</div>
- <section class="wrap hero" style="padding-top:24px"><div class="hero-t"><p class="eyebrow">Sobre el proyecto</p><h1>Más escenarios para la música dominicana</h1><p class="lead">La República Dominicana tiene una identidad musical diversa, pero muchos artistas independientes y emergentes tienen pocas oportunidades de llegar a nuevas audiencias.</p></div>${ph('Fotografía o render representativo del proyecto','4/3')}</section>
+ <section class="wrap hero" style="padding-top:24px"><div class="hero-t"><p class="eyebrow">Sobre el proyecto</p><h1>Más escenarios para la música dominicana</h1><p class="lead">La República Dominicana tiene una identidad musical diversa, pero muchos artistas independientes y emergentes tienen pocas oportunidades de llegar a nuevas audiencias.</p></div><a href="#p05-3" class="rcard" style="display:block;border-radius:var(--orgc)" aria-label="Ver La Tarima en grande"><img src="${RDIR}tarima-sm.webp" alt="La Tarima: escenario principal del festival en la Fortaleza Ozama" style="aspect-ratio:4/3" loading="lazy"></a></section>
  ${sec('prop','Nuestro propósito',`<div class="prose"><p>Aquí Somos Buena Música es una iniciativa de festivales gratuitos que combina una plataforma web, contenido multimedia y experiencias presenciales para conectar a artistas dominicanos con el público.</p><p>Queremos visibilizar la diversidad musical del país, desde géneros reconocidos como el merengue y la bachata hasta propuestas nuevas, y contribuir a un movimiento cultural en torno a su valoración.</p></div>`,{cls:'alt'})}
  ${sec('propone','Qué propone el festival',`<div class="g g3">${[['Festivales gratuitos','Eventos presenciales con entrada sin costo, organizados según el aforo previsto.'],['Una plataforma','Registro de artistas, agenda centralizada y boletas gratuitas en un solo lugar.'],['Contenido de los artistas','Videos, fotografía y artículos que presentan a cada artista y su propuesta.']].map(x=>`<div class="card pad stack sm"><h3>${x[0]}</h3><p class="muted">${x[1]}</p></div>`).join('')}</div>`)}
  ${sec('porque','Por qué participar',`<div class="g g2"><div class="card pad stack"><h3>Si vienes a escuchar</h3><p class="muted">Descubre propuestas que quizá no conoces, disfruta de música en vivo sin costo y forma parte de una comunidad que valora la música local.</p>${boletaCTA()}</div><div class="card pad stack"><h3>Si haces música</h3><p class="muted">Postula tu propuesta, presenta tu trabajo ante nuevas audiencias y obtén contenido audiovisual y difusión [beneficios por confirmar].</p>${btn('Participa como artista',{href:'ar01',k:'sec'})}</div></div>`,{cls:'alt'})}`}});
@@ -1864,15 +1891,16 @@ const PROGRAMA=[
  {h:'22:30',k:'aviso',ic:'lambi',t:'Último pedido',d:'Última llamada para comida y bebida.',l:'El Colmadito y El Mercadito'},
  {h:'23:00',k:'hito',ic:'sol',t:'Hasta la próxima',d:'Cierre del festival.',l:'Salida principal',pc:1}];
 const ESTACIONES=[
- {id:'colmadito',n:'El Colmadito',c:'naranja',ill:DOMINO,d:'El corazón del festival.',it:['Bebidas frías, con y sin alcohol, y agua','Snacks de mostrador','Merch oficial, vasos y termos reutilizables','Mesas de dominó, parchís y cartas']},
- {id:'tarima',n:'La Tarima',c:'rojo',ill:ic('mic'),d:'El escenario principal.',it:['Inauguración a las 5:00 p. m.','Cinco artistas incógnito','Clases de baile en la pista']},
- {id:'patio',n:'El Patio de la Vecina',c:'crema',ii:'agua',ill:ic('sol'),d:'Zona de picnic para relajarte.',it:['Picnic con esteras y cojines','Stand de fotos con el letrero del festival','Rincón de descanso con abanicos']},
- {id:'mercadito',n:'El Mercadito',c:'crema',ii:'rojo',ill:ic('guira'),d:'Lo hecho aquí, para llevar.',it:['Comida de negocios locales','Artesanos y emprendedores','Cabina de fotos con tira impresa']}];
+ {id:'tarima',n:'La Tarima',c:'rojo',ill:ic('mic'),img:'tarima',d:'El escenario principal.',it:['Inauguración a las 5:00 p. m.','Cinco artistas incógnito','Clases de baile en la grama, frente al escenario']},
+ {id:'colmadito',n:'El Colmadito',c:'naranja',ill:DOMINO,img:'colmadito',d:'El corazón del festival.',it:['Bebidas frías, con y sin alcohol, y agua','Snacks de mostrador','Merch oficial, vasos y termos reutilizables','Mesas y sillas para dominó, parchís y cartas']},
+ {id:'mercadito',n:'El Mercadito',c:'crema',ii:'rojo',ill:ic('guira'),img:'mercadito',d:'Lo hecho aquí, para llevar.',it:['Artesanía dominicana: muñecas sin rostro, maracas y cerámica','Comida de negocios locales','Artesanos y emprendedores']},
+ {id:'fotos',n:'Cabina de fotos',c:'agua',ill:ic('sol'),img:'cabina-fotos',d:'Llévate el recuerdo.',it:['Cabina con cortina para posar a gusto','Fotos impresas al momento','Junto a un punto de reciclaje']},
+ {id:'patio',n:'El Patio de la Vecina',c:'crema',ii:'agua',ill:ic('sol'),img:'vista-aerea',d:'Bajo las velas de colores, a la sombra.',it:['Picnic con esteras y cojines','Rincón de descanso con abanicos','Personal del festival para ayudarte']}];
 function hm(h){const [H,M]=h.split(':').map(Number);const h12=((H+11)%12)+1;return {t:`${h12}:${String(M).padStart(2,'0')}`,s:H<12?'a. m.':'p. m.',min:H*60+M}}
 function progNow(){if(S.fest!=='en-curso')return -1;const d=new Date();const now=d.getHours()*60+d.getMinutes();let k=-1;PROGRAMA.forEach((x,i)=>{if(hm(x.h).min<=now)k=i});return now<hm(PROGRAMA[PROGRAMA.length-1].h).min?k:-1}
-function estaciones(){return `<div class="est">${ESTACIONES.map(e=>`<article class="est-c c-${e.c}"><span class="est-ic i-${e.ii||e.c}" aria-hidden="true">${e.ill}</span><div class="stack sm"><h3>${e.n}</h3><p class="est-d">${e.d}</p></div><ul>${e.it.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('')}</div>
+function estaciones(){return `<div class="est">${ESTACIONES.map(e=>`<article class="est-c c-${e.c}${e.img?' has-img':''}">${e.img?`<a class="est-img" href="#p05-${RENDERS.findIndex(r=>r.k===e.img)+1}" aria-label="Ver ${esc(e.n)} en grande"><img src="${RDIR}${e.img}-sm.webp" alt="" loading="lazy"></a>`:''}<span class="est-ic i-${e.ii||e.c}" aria-hidden="true">${e.ill}</span><div class="stack sm"><h3>${e.n}</h3><p class="est-d">${e.d}</p></div><ul>${e.it.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('')}</div>
  <div class="safe">${ic('sol')}<div><p class="al-t">Espacio seguro</p><p>En El Patio de la Vecina hay un rincón de descanso con personal del festival de 3:00 a 11:00 p. m. Si te sientes mal o necesitas ayuda, acércate.</p></div></div>
- <p class="est-sv">${svg('info')} Hay baños y zafacones de reciclaje en todo el recinto.</p>`}
+ <p class="est-sv">${svg('info')} Hay baños para hombres, para mujeres y accesibles, y zafacones de reciclaje en todo el recinto. <a href="#p05-${RENDERS.findIndex(r=>r.k==='banos')+1}">Ver baños</a></p>`}
 function incognitos(){const A=PROGRAMA.filter(x=>x.k==='artista');const C=['rojo','naranja','agua','crema','rojo'];
  return `<p class="lead sm" style="margin:-6px 0 24px">Cinco artistas, cero spoilers. Sabrás quiénes son cuando suban al escenario.</p><ol class="inc">${A.map((x,i)=>{const t=hm(x.h);return `<li class="inc-c t-${C[i]}"><span class="inc-q" aria-hidden="true">?</span><p class="inc-l"><b>Incógnito ${x.n}</b><span>${t.t} ${t.s}</span></p></li>`}).join('')}</ol>`}
 
@@ -1962,11 +1990,11 @@ def('p04',{m:'Sitio público',c:'P04',t:'Calendario de festivales',f:'F04',n:['L
   <div class="cal-b"><p class="cal-k">Próximas ediciones</p><h3>Fechas por anunciar</h3><p>Las siguientes ediciones se publicarán aquí en cuanto se confirmen. Cada festival al que vayas suma un sello a tu <a href="#p03-pasaporte">pasaporte musical</a>.</p>
   <div class="btnrow">${btn('Avísame cuando se anuncien',{act:'avisame',k:'sec',sm:1})}</div></div></li></ol>`}</div></section>`}});
 def('p05',{m:'Sitio público',c:'P05',t:'Visor de renders',f:'F02',route:'p05-1',n:['Se abre al pulsar un render en P01. Navegación anterior/siguiente, miniaturas y «Cerrar» devuelve a la sección de renders.','Cada imagen lleva su descripción y la nota de representación conceptual.','En móvil la imagen ocupa el ancho completo y las miniaturas se deslizan.'],
- r(p){const i=Math.min(5,Math.max(1,+p||1));
- return `<div class="wrap" style="padding-block:24px 64px"><div class="btnrow" style="justify-content:space-between"><p class="eyebrow">Así será el festival · ${i} de 5</p>${btn(svg('x')+' Cerrar visor',{act:'closeViewer',k:'sec',sm:1})}</div>
- <div style="margin-top:16px">${ph('Espacio reservado para '+RENDERS[i-1].toLowerCase(),'16/9')}</div>
- <div class="btnrow keep" style="justify-content:space-between;margin-top:14px"><a class="btn sec sm" href="#p05-${i===1?5:i-1}">${svg('left')} Anterior</a><div><h1 class="as-h3" style="margin:0">${RENDERS[i-1]}</h1><span class="tiny">Representación conceptual; el montaje final puede variar.</span></div><a class="btn sec sm" href="#p05-${i===5?1:i+1}">Siguiente ${svg('right')}</a></div>
- <div class="g g4" style="grid-template-columns:repeat(5,minmax(0,1fr));margin-top:20px;gap:10px">${RENDERS.map((r,k)=>`<a href="#p05-${k+1}" aria-label="${r}"${k+1===i?' aria-current="true" style="outline:4px solid var(--naranja);outline-offset:3px;border-radius:30px;display:block"':''}>${ph('Miniatura '+(k+1),'4/3')}</a>`).join('')}</div></div>`}});
+ r(p){const i=Math.min(RN,Math.max(1,+p||1));const R=RENDERS[i-1];
+ return `<div class="wrap" style="padding-block:24px 64px"><div class="btnrow" style="justify-content:space-between"><p class="eyebrow">Así será el festival · ${i} de ${RN}</p>${btn(svg('x')+' Cerrar visor',{act:'closeViewer',k:'sec',sm:1})}</div>
+ <figure class="rview">${rimg(R,0,1)}</figure>
+ <div class="btnrow keep" style="justify-content:space-between;margin-top:14px"><a class="btn sec sm" href="#p05-${i===1?RN:i-1}">${svg('left')} Anterior</a><div><h1 class="as-h3" style="margin:0">${esc(R.n)}</h1><p style="margin:4px 0 0;max-width:60ch">${esc(R.d)}</p><span class="tiny">Representación conceptual; el montaje final puede variar.</span></div><a class="btn sec sm" href="#p05-${i===RN?1:i+1}">Siguiente ${svg('right')}</a></div>
+ <div class="rthumbs">${RENDERS.map((r,k)=>`<a href="#p05-${k+1}" aria-label="${esc(r.n)}"${k+1===i?' aria-current="true"':''}><img src="${RDIR}${r.k}-sm.webp" alt="" loading="lazy"></a>`).join('')}</div></div>`}});
 
 def('p06',{m:'Sitio público',c:'P06',t:'Cartel de artistas',f:'F03',n:['Todos los pósteres; cada uno abre C03 · Artículo de artista.','Filtro por género: funcional aquí, previsto para la Fase 2 cuando haya suficientes artistas.','Estado vacío «Cartel por anunciar» (Escenarios › Contenido publicado).'],
  r(){const gs=['todos',...new Set(ARTISTS.map(a=>a.g))];const list=ARTISTS.filter(a=>S.genre==='todos'||a.g===S.genre);

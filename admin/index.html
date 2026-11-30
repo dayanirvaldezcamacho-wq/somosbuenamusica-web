@@ -1273,7 +1273,7 @@ main.formbg{background-color:var(--crema);background-image:var(--yute-l);backgro
 @supports (animation-timeline:view()){@media all{.g-row{animation:tlin linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}}
 @container site (max-width:760px){.gw{--pph:260px;--lab:112px}.g-top{align-items:flex-start}.g-hint{font-size:13.5px}.g-nav{display:none}.g-lab{padding:8px;gap:6px;flex-direction:column;align-items:flex-start;justify-content:center}.g-lab b{font-size:13px}.g-lab small{display:none}.g-ic{width:30px;height:30px}.g-row{min-height:104px}.g-b.k-est b{font-size:15px}}
 /* Pasaporte musical */
-.pp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.pp{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center}
 .pp-card{background:var(--verde);color:var(--crema);border-radius:22px;padding:28px 28px 22px;rotate:-3deg;box-shadow:0 14px 30px rgba(0,59,58,.3),inset 0 0 0 3px rgba(246,227,205,.15);background-image:var(--yute);background-size:300px;background-blend-mode:multiply;max-width:440px;justify-self:center;width:100%}
 .pp-k{margin:0;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--naranja)}
 .pp-t{margin:2px 0 18px;font-family:var(--fd);font-weight:700;text-transform:uppercase;font-size:34px;line-height:1}
@@ -1283,6 +1283,8 @@ main.formbg{background-color:var(--crema);background-image:var(--yute-l);backgro
 .pp-st.on .ill{width:62%;height:62%}
 .pp-f{margin:16px 0 0;font-size:13px;font-weight:700;opacity:.85}
 @keyframes stamp{0%,40%{transform:scale(1.6);opacity:0}70%{transform:scale(.92);opacity:1}100%{transform:none}}
+.pp-img{margin:0;align-self:center}
+.pp-img img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.28))}
 .pp-steps{list-style:none;margin:0;padding:0;display:grid;gap:18px;counter-reset:pp}
 .pp-steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 16px;align-items:center}
 .pp-steps li::before{counter-increment:pp;content:counter(pp);grid-row:1 / 3;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:var(--fd);font-weight:700;font-size:24px;background:var(--rojo);color:var(--crema);rotate:-6deg;background-image:var(--yute);background-size:200px;background-blend-mode:multiply}
@@ -1997,9 +1999,9 @@ function programa(){const d=new Date();const nowM=d.getHours()*60+d.getMinutes()
  <tbody>${hrs.map((H,i)=>`<tr class="${H===nowH?'on':''}"><th scope="row" class="pg-t">${((H+11)%12)+1}:00<small>p. m.</small>${H===nowH?'<span class="chip live"><span class="dot"></span>Ahora</span>':''}</th>${i===0?est(PG_EST[0]):''}<td class="pg-ta"><ul>${cell(H)}</ul></td>${i===0?PG_EST.slice(1).map(est).join(''):''}</tr>`).join('')}
  <tr class="pg-end"><th scope="row" class="pg-t">11:00<small>p. m.</small></th><td colspan="4">Cierre del festival <span class="pc">Hora por confirmar</span></td></tr></tbody></table></div>
  <p class="tiny" style="margin-top:10px">Entre presentaciones suena el DJ.</p></div>`}
-function pasaporte(){return `<div class="pp"><div class="pp-card" aria-hidden="true"><p class="pp-k">Aquí Somos Buena Música</p><p class="pp-t">Pasaporte musical</p><div class="pp-sts">${[1,2,3,4,5].map(i=>`<span class="pp-st${i===1?' on':''}">${i===1?ic('sol'):`<b>${i}</b>`}</span>`).join('')}</div><p class="pp-f">Sello 1 · Festival 2026</p></div>
- <ol class="pp-steps"><li><b>Escanea tu boleta</b><span>En la entrada validamos tu boleta digital.</span></li><li><b>Pulsera y sello</b><span>Te ponemos tu pulsera y te damos un sticker: es el sello de tu pasaporte musical.</span></li><li><b>Colecciona y gana</b><span>Junta sellos festival tras festival. Al reunir entre 3 y 5 sellos te llevas un artículo de merch edición especial.</span></li></ol></div>
- <p class="tiny" style="margin-top:14px">Cantidad exacta de sellos para cada premio, artículos y dónde se recoge el pasaporte: por confirmar.</p>`}
+function pasaporte(){return `<div class="pp"><figure class="pp-img"><img src="${MERCH}pasaporte.webp" alt="Pasaporte musical de Somos Buena Música: portada roja con el sol y, por dentro, «Mi identidad musical» (nombre, ciudad y sonido) y «Mi ruta musical» con seis espacios para sellos" width="1400" height="933" loading="lazy"></figure>
+ <ol class="pp-steps"><li><b>Escanea tu boleta</b><span>En la entrada validamos tu boleta digital y recibes tu pasaporte. Por dentro anotas tu nombre, tu ciudad y tu sonido.</span></li><li><b>Pulsera y sello</b><span>Te ponemos tu pulsera y te damos un sticker: es el sello de tu pasaporte musical.</span></li><li><b>Colecciona y gana</b><span>Tu pasaporte tiene seis espacios en «Mi ruta musical». Junta sellos festival tras festival: al reunir entre 3 y 5 te llevas un artículo de merch edición especial.</span></li></ol></div>
+ <p class="tiny" style="margin-top:14px">Cantidad exacta de sellos para cada premio y artículos: por confirmar.</p>`}
 
 def('p03',{m:'Sitio público',c:'P03',t:'Ficha del festival',f:'F02 · F04 · F06',n:['Página de referencia para asistir: fecha, lugar, estado, contador, programa, artistas, cómo llegar, accesibilidad, qué llevar y normas.','Subnavegación fija con anclas; en móvil se desliza horizontalmente.','Programa en cuadrícula: columnas = estaciones (Entrada, La Tarima, El Colmadito, El Mercadito); filas = horas de 3:00 a 11:00 p. m. Lo que ocurre a la vez queda a la misma altura. Encabezados de columna fijos al bajar (escritorio). En móvil la cuadrícula se desliza a los lados con las horas fijas. Con el festival en curso, línea «Ahora». Artistas como «incógnito».','Pasaporte musical: pulsera y sello (sticker) al entrar; de 3 a 5 sellos = merch edición especial (cantidad exacta por confirmar).','Estaciones: La Tarima, El Colmadito, El Mercadito y la cabina de fotos, más el espacio seguro. Hora de cierre por confirmar.','Destino del QR de los afiches (F01).'],
  r(p){UI.anchor=p;const d=festDates();

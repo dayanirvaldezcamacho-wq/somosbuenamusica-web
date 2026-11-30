@@ -1191,13 +1191,18 @@ main.formbg{background-color:var(--crema);background-image:var(--yute-l);backgro
 .est-ic.i-verde{--ib:var(--crema);--ii:var(--verde)}
 .est-c.c-verde .est-ic{--ib:var(--crema);--ii:var(--verde)}
 .est-c.c-agua .est-ic{--ib:var(--crema);--ii:var(--verde)}
-.est-c.has-img{overflow:hidden;padding-top:0}
-.est-img{grid-column:1 / -1;display:block;margin:0 -26px 4px;border-radius:0;overflow:hidden}
+.est-c.has-img{overflow:hidden;padding:0 0 24px;isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.est-c.has-img{align-content:start}
+.est-c.has-img>.est-img{align-self:start}
+.est-c.has-img>.est-ic{margin-left:26px}
+.est-c.has-img>.stack{margin-right:26px}
+.est-c.has-img>ul{margin:0 26px}
+.est-img{grid-column:1 / -1;display:block;margin:0 0 4px;border-radius:0;overflow:hidden;line-height:0}
 .est-img img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:scale .3s cubic-bezier(.3,1.6,.5,1)}
 .est-img:hover img{scale:1.04}
 .est-sv a{color:inherit}
 .est-sv{margin:18px 0 0;display:flex;gap:8px;align-items:center;font-weight:700}
-@container site (max-width:760px){.est{grid-template-columns:minmax(0,1fr);gap:16px}.est-c{padding:20px;rotate:0deg!important}.est-c h3{font-size:24px}.est-ic{width:60px;height:60px}.est-img{margin:0 -20px 4px}.safe{align-items:flex-start;padding:16px}}
+@container site (max-width:760px){.est{grid-template-columns:minmax(0,1fr);gap:16px}.est-c{padding:20px;rotate:0deg!important}.est-c h3{font-size:24px}.est-ic{width:60px;height:60px}.est-c.has-img{padding:0 0 20px}.est-c.has-img>.est-ic{margin-left:20px}.est-c.has-img>.stack{margin-right:20px}.est-c.has-img>ul{margin:0 20px}.safe{align-items:flex-start;padding:16px}}
 /* Artistas incógnito */
 .inc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
 .inc-c{aspect-ratio:3/4;border-radius:20px;background:var(--bg);color:var(--fg);display:grid;grid-template-rows:1fr auto;overflow:hidden;box-shadow:0 8px 18px rgba(0,59,58,.2);background-image:var(--yute);background-size:260px;background-blend-mode:multiply;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
@@ -1603,11 +1608,11 @@ function pimgKey(p,color){return p.v.Color?p.img+'-'+COLIMG[color||p.v.Color[0]]
 const RDIR=(location.pathname.startsWith('/admin')?'/':'')+'assets/renders/';
 const RENDERS=[
  {k:'vista-aerea',n:'Vista aérea del recinto',d:'La Tarima al fondo de la explanada, las velas de colores que dan sombra, El Colmadito, El Mercadito y la entrada, dentro de la Fortaleza Ozama.'},
- {k:'entrada',n:'La entrada',d:'Arco de bienvenida con mesas de registro y vallas para ordenar la fila. Desde aquí se ven El Colmadito, los baños y la cabina de fotos.'},
+ {k:'entrada',n:'La entrada',d:'Arco de bienvenida con mesas de registro y vallas para ordenar la fila. Desde aquí se ven El Colmadito, los baños y una de las cabinas de fotos.'},
  {k:'tarima',n:'La Tarima',d:'El escenario principal, con sonido, luces y la marca del festival. El público lo disfruta desde la grama.'},
  {k:'colmadito',n:'El Colmadito',d:'Bebidas y merch oficial en el mostrador, con mesas y sillas para sentarse a compartir.'},
  {k:'mercadito',n:'El Mercadito',d:'Puestos de artesanía dominicana, como muñecas sin rostro, maracas y cerámica, y de comida local.'},
- {k:'cabina-fotos',n:'Cabina de fotos',d:'Cabina con cortina roja para llevarte el recuerdo del festival, junto a un punto de reciclaje.'},
+ {k:'cabina-fotos',n:'Cabina de fotos',d:'Hay dos cabinas con cortina roja para llevarte el recuerdo del festival: una junto a la torre y otra cerca de la entrada, cada una con un punto de reciclaje.'},
  {k:'banos',n:'Baños',d:'Baños para hombres, para mujeres y accesibles para personas en silla de ruedas.'}];
 const RN=RENDERS.length;
 const NOCHE=()=>!!S.noche;
@@ -1918,18 +1923,19 @@ const ESTACIONES=[
  {id:'tarima',n:'La Tarima',c:'rojo',ill:ic('mic'),img:'tarima',d:'El escenario principal.',it:['Inauguración a las 5:00 p. m.','Cinco artistas incógnito','Clases de baile en la grama, frente al escenario']},
  {id:'colmadito',n:'El Colmadito',c:'naranja',ill:DOMINO,img:'colmadito',d:'El corazón del festival.',it:['Bebidas frías, con y sin alcohol, y agua','Snacks de mostrador','Merch oficial, vasos y termos reutilizables','Mesas y sillas para dominó, parchís y cartas']},
  {id:'mercadito',n:'El Mercadito',c:'crema',ii:'rojo',ill:ic('guira'),img:'mercadito',d:'Lo hecho aquí, para llevar.',it:['Artesanía dominicana: muñecas sin rostro, maracas y cerámica','Comida de negocios locales','Artesanos y emprendedores']},
- {id:'fotos',n:'Cabina de fotos',c:'agua',ill:ic('sol'),img:'cabina-fotos',d:'Llévate el recuerdo.',it:['Cabina con cortina para posar a gusto','Fotos impresas al momento','Junto a un punto de reciclaje']},
+ {id:'fotos',n:'Cabina de fotos',c:'agua',ill:ic('sol'),img:'cabina-fotos',d:'Llévate el recuerdo.',it:['Dos cabinas: una junto a la torre y otra cerca de la entrada','Cortina para posar a gusto y fotos impresas al momento','Junto a un punto de reciclaje']},
  {id:'banos',n:'Baños',c:'crema',ii:'agua',ill:ic('sol'),img:'banos',d:'Para todo el público.',it:['Baño para hombres','Baño para mujeres','Baño accesible para personas en silla de ruedas']}];
 function hm(h){const [H,M]=h.split(':').map(Number);const h12=((H+11)%12)+1;return {t:`${h12}:${String(M).padStart(2,'0')}`,s:H<12?'a. m.':'p. m.',min:H*60+M}}
 function progNow(){if(S.fest!=='en-curso')return -1;const d=new Date();const now=d.getHours()*60+d.getMinutes();let k=-1;PROGRAMA.forEach((x,i)=>{if(hm(x.h).min<=now)k=i});return now<hm(PROGRAMA[PROGRAMA.length-1].h).min?k:-1}
 const MAPA=[
- {id:'colmadito',n:'El Colmadito',x:15,y:9,a:'l'},
+ {id:'colmadito',n:'El Colmadito',x:12,y:15,a:'c'},
+ {id:'banos',n:'Baños',x:19.5,y:5.5,a:'l'},
  {id:'fotos',n:'Cabina de fotos',x:35,y:24,a:'c'},
  {id:'sombra',n:'Zona de sombra',x:20,y:47,a:'c',info:1},
  {id:'mercadito',n:'El Mercadito',x:6.5,y:58,a:'l'},
  {id:'tarima',n:'La Tarima',x:69,y:48,a:'c'},
  {id:'entrada',n:'La entrada',x:31.5,y:88,a:'r'},
- {id:'banos',n:'Baños',x:41.5,y:93,a:'l'}];
+ {id:'fotos',n:'Cabina de fotos',x:42.5,y:93,a:'l'}];
 function mapa(){return `<figure class="mapa-f"><img src="${rsrc('vista-aerea')}" alt="Mapa del festival sobre la vista aérea${NOCHE()?' nocturna':''} de la Fortaleza Ozama" width="1600" height="848" loading="lazy">
  ${MAPA.map(m=>m.info?`<span class="mtag a-${m.a} info" style="left:${m.x}%;top:${m.y}%">${esc(m.n)}</span>`:`<button type="button" class="mtag a-${m.a}" style="left:${m.x}%;top:${m.y}%" data-act="scroll" data-arg="esp-${m.id}" aria-label="Ir a ${esc(m.n)}">${esc(m.n)}</button>`).join('')}</figure>
  <p class="tiny" style="margin:10px 0 28px">Toca un nombre para ver ese espacio. Mapa sobre una representación conceptual; la ubicación final puede variar.</p>`}

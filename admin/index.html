@@ -1175,27 +1175,17 @@ main.formbg{background-color:var(--crema);background-image:var(--yute-l);backgro
 .dn button[data-arg="1"][aria-pressed=true]{background:#0B1A3A;color:#FFD48A}
 .dn button:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
 .btnrow .dn{margin:0}
-.mapa{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:22px;align-items:start}
 .mapa-f{position:relative;margin:0;border-radius:var(--orgc);overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.22)}
 .mapa-f img{display:block;width:100%;height:auto;aspect-ratio:1722/913}
-.pin{position:absolute;translate:-50% -50%;width:36px;height:36px;border-radius:50%;background:var(--verde);color:var(--crema);border:3px solid var(--crema);font:inherit;font-weight:800;font-size:16px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.35);transition:scale .2s cubic-bezier(.3,1.6,.5,1),background .2s;padding:0}
-.pin:hover{scale:1.15}
-.pin.on{background:var(--naranja);color:var(--verde);scale:1.25;z-index:2;animation:pinbob 1.6s ease-in-out infinite}
-@keyframes pinbob{0%,100%{translate:-50% -50%}50%{translate:-50% -62%}}
-.pin:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
-.mapa-i{display:grid;gap:14px}
-.mapa-card{background:var(--crema);color:var(--verde);border-radius:20px;padding:18px 18px 16px;display:grid;gap:8px;justify-items:start;box-shadow:0 6px 16px rgba(0,0,0,.18)}
-.mapa-card .pin{position:static;translate:none;animation:none;scale:1;cursor:default}
-.mapa-card h3{margin:0;font-size:24px;line-height:1}
-.mapa-card p{margin:0}
-.mapa-card .btn{color:var(--verde)!important;border-color:var(--verde)!important;background:transparent!important}
-.mapa-card .btn svg{color:var(--verde)}
-.mapa-l{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.mapa-l button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:rgba(246,227,205,.12);color:inherit;border:0;border-radius:12px;padding:8px 10px;font:inherit;font-weight:700;cursor:pointer}
-.mapa-l button b{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--crema);color:var(--verde);font-size:13px}
-.mapa-l button[aria-pressed=true]{background:var(--naranja);color:var(--verde)}
-.mapa-l button:focus-visible{outline:3px solid var(--naranja);outline-offset:2px}
-@container site (max-width:860px){.mapa{grid-template-columns:minmax(0,1fr)}.pin{width:28px;height:28px;font-size:13px;border-width:2px}.mapa-l{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mtag{position:absolute;translate:-50% -50%;font-family:var(--fd);font-weight:700;text-transform:uppercase;font-size:clamp(10px,1.7cqi,19px);line-height:1;letter-spacing:.02em;white-space:nowrap;background:var(--crema);color:var(--verde);border:0;border-radius:999px;padding:.45em .8em .3em;box-shadow:.18em .18em 0 var(--verde);cursor:pointer;rotate:-2deg;transition:scale .2s cubic-bezier(.3,1.6,.5,1),background .2s}
+.mtag.a-l{translate:0 -50%}
+.mtag.a-r{translate:-100% -50%}
+.mtag:hover,.mtag:focus-visible{scale:1.1;background:var(--naranja)}
+.mtag:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
+.mtag.info{cursor:default;background:var(--verde);color:var(--crema);box-shadow:.18em .18em 0 var(--crema);rotate:2deg}
+.mtag.info:hover{scale:1;background:var(--verde)}
+@container site (max-width:520px){.mtag.info{display:none}}
+.est-c{scroll-margin-top:calc(var(--top,0px) + 160px)}
 .est-img{grid-column:1 / -1;display:block;margin:-26px -26px 4px;border-radius:22px 22px 0 0;overflow:hidden}
 .est-img img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:scale .3s cubic-bezier(.3,1.6,.5,1)}
 .est-img:hover img{scale:1.04}
@@ -1927,21 +1917,17 @@ const ESTACIONES=[
 function hm(h){const [H,M]=h.split(':').map(Number);const h12=((H+11)%12)+1;return {t:`${h12}:${String(M).padStart(2,'0')}`,s:H<12?'a. m.':'p. m.',min:H*60+M}}
 function progNow(){if(S.fest!=='en-curso')return -1;const d=new Date();const now=d.getHours()*60+d.getMinutes();let k=-1;PROGRAMA.forEach((x,i)=>{if(hm(x.h).min<=now)k=i});return now<hm(PROGRAMA[PROGRAMA.length-1].h).min?k:-1}
 const MAPA=[
- {id:'entrada',n:'La entrada',x:31.9,y:89,r:'entrada',d:'Arco de bienvenida y mesas de registro. Aquí escaneas tu boleta y recibes la pulsera y el sello del pasaporte.'},
- {id:'tarima',n:'La Tarima',x:69,y:55,r:'tarima',d:'El escenario principal: DJ, inauguración, clases de baile y los cinco artistas incógnito.'},
- {id:'grama',n:'Grama frente a La Tarima',x:48,y:50,r:'tarima',d:'La explanada para disfrutar los shows y bailar en las clases.'},
- {id:'colmadito',n:'El Colmadito',x:15,y:9,r:'colmadito',d:'Bebidas, snacks y merch, con mesas y sillas para dominó, parchís y cartas.'},
- {id:'sombra',n:'Zona de sombra',x:20,y:50,r:'vista-aerea',d:'Velas de colores para descansar del sol entre El Colmadito y El Mercadito.'},
- {id:'mercadito',n:'El Mercadito',x:7,y:57,r:'mercadito',d:'Puestos de artesanía dominicana y comida local junto a la muralla.'},
- {id:'fotos',n:'Cabina de fotos',x:35,y:24,r:'cabina-fotos',d:'Cabina con cortina y fotos impresas al momento, junto a un punto de reciclaje.'},
- {id:'banos',n:'Baños',x:41.2,y:93,r:'banos',d:'Baños para hombres, para mujeres y accesibles.'}];
-function mapa(){const sel=MAPA.find(m=>m.id===UI.mapSel)||MAPA[0];const ri=RENDERS.findIndex(r=>r.k===sel.r)+1;
- return `${dnToggle()}<div class="mapa"><figure class="mapa-f"><img src="${rsrc('vista-aerea')}" alt="Vista aérea${NOCHE()?' nocturna':''} del recinto del festival en la Fortaleza Ozama" width="1600" height="848" loading="lazy">
- ${MAPA.map((m,i)=>`<button type="button" class="pin${m.id===sel.id?' on':''}" style="left:${m.x}%;top:${m.y}%" data-act="mapSel" data-arg="${m.id}" aria-label="${i+1}. ${esc(m.n)}" aria-pressed="${m.id===sel.id}">${i+1}</button>`).join('')}</figure>
- <div class="mapa-i"><div class="mapa-card" aria-live="polite"><span class="pin on" aria-hidden="true">${MAPA.indexOf(sel)+1}</span><h3>${esc(sel.n)}</h3><p>${esc(sel.d)}</p>${sel.r!=='vista-aerea'?`<a class="btn sec sm" href="#p05-${ri}">${svg('right')} Ver cómo se verá</a>`:''}</div>
- <ol class="mapa-l">${MAPA.map((m,i)=>`<li><button type="button" data-act="mapSel" data-arg="${m.id}" aria-pressed="${m.id===sel.id}"><b>${i+1}</b>${esc(m.n)}</button></li>`).join('')}</ol></div></div>
- <p class="tiny" style="margin-top:12px">Mapa sobre una representación conceptual; la ubicación final de cada espacio puede variar.</p>`}
-function estaciones(){return `<div class="est">${ESTACIONES.map(e=>`<article class="est-c c-${e.c}${e.img?' has-img':''}">${e.img?`<a class="est-img" href="#p05-${RENDERS.findIndex(r=>r.k===e.img)+1}" aria-label="Ver ${esc(e.n)} en grande"><img src="${rsrc(e.img,1)}" alt="" loading="lazy"></a>`:''}<span class="est-ic i-${e.ii||e.c}" aria-hidden="true">${e.ill}</span><div class="stack sm"><h3>${e.n}</h3><p class="est-d">${e.d}</p></div><ul>${e.it.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('')}</div>
+ {id:'colmadito',n:'El Colmadito',x:15,y:9,a:'l'},
+ {id:'fotos',n:'Cabina de fotos',x:35,y:24,a:'c'},
+ {id:'sombra',n:'Zona de sombra',x:20,y:47,a:'c',info:1},
+ {id:'mercadito',n:'El Mercadito',x:6.5,y:58,a:'l'},
+ {id:'tarima',n:'La Tarima',x:69,y:48,a:'c'},
+ {id:'entrada',n:'La entrada',x:31.5,y:88,a:'r'},
+ {id:'banos',n:'Baños',x:41.5,y:93,a:'l'}];
+function mapa(){return `<figure class="mapa-f"><img src="${rsrc('vista-aerea')}" alt="Mapa del festival sobre la vista aérea${NOCHE()?' nocturna':''} de la Fortaleza Ozama" width="1600" height="848" loading="lazy">
+ ${MAPA.map(m=>m.info?`<span class="mtag a-${m.a} info" style="left:${m.x}%;top:${m.y}%">${esc(m.n)}</span>`:`<button type="button" class="mtag a-${m.a}" style="left:${m.x}%;top:${m.y}%" data-act="scroll" data-arg="esp-${m.id}" aria-label="Ir a ${esc(m.n)}">${esc(m.n)}</button>`).join('')}</figure>
+ <p class="tiny" style="margin:10px 0 28px">Toca un nombre para ver ese espacio. Mapa sobre una representación conceptual; la ubicación final puede variar.</p>`}
+function estaciones(){return `${dnToggle()}${mapa()}<div class="est">${ESTACIONES.map(e=>`<article class="est-c c-${e.c}${e.img?' has-img':''}" id="esp-${e.id}">${e.img?`<a class="est-img" href="#p05-${RENDERS.findIndex(r=>r.k===e.img)+1}" aria-label="Ver ${esc(e.n)} en grande"><img src="${rsrc(e.img,1)}" alt="" loading="lazy"></a>`:''}<span class="est-ic i-${e.ii||e.c}" aria-hidden="true">${e.ill}</span><div class="stack sm"><h3>${e.n}</h3><p class="est-d">${e.d}</p></div><ul>${e.it.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('')}</div>
  <div class="safe">${ic('sol')}<div><p class="al-t">Espacio seguro</p><p>El personal del festival estará en todo el recinto de 3:00 a 11:00 p. m. Si te sientes mal o necesitas ayuda, acércate a cualquiera de ellos.</p></div></div>
  <p class="est-sv">${svg('info')} Hay zafacones de reciclaje en todo el recinto.</p>`}
 function incognitos(){const A=PROGRAMA.filter(x=>x.k==='artista');const C=['rojo','naranja','agua','crema','rojo'];
@@ -2001,8 +1987,7 @@ def('p03',{m:'Sitio público',c:'P03',t:'Ficha del festival',f:'F02 · F04 · F0
  <div class="btnrow">${boletaCTA()}<a class="lnk" href="#p03-programa" data-act="scroll" data-arg="programa">Ver el programa</a></div></div>
  <div class="fh-cd"><span class="fh-s s1" aria-hidden="true">${ic('sol')}</span><span class="fh-s s2" aria-hidden="true">${ic('guitarra')}</span><span class="fh-s s3" aria-hidden="true">${ic('maracas')}</span>${countdown()}</div></div></div></section>
  <div class="fh-wave" aria-hidden="true">${wave('verde')}</div>
- <div class="subnav wrap" aria-label="Secciones de la página">${[['mapa','Mapa'],['programa','Programa'],['estaciones','Espacios'],['pasaporte','Pasaporte'],['cartel','Artistas'],['llegar','Cómo llegar'],['accesibilidad','Accesibilidad'],['llevar','Qué llevar'],['normas','Normas']].map(x=>`<a href="#p03-${x[0]}" data-act="scroll" data-arg="${x[0]}">${x[1]}</a>`).join('')}</div>
- ${sec('mapa','Mapa del <em class="hl">festival</em>',mapa(),{kick:'Ubícate',cls:'t-verde'})}
+ <div class="subnav wrap" aria-label="Secciones de la página">${[['programa','Programa'],['estaciones','Estaciones'],['pasaporte','Pasaporte'],['cartel','Artistas'],['llegar','Cómo llegar'],['accesibilidad','Accesibilidad'],['llevar','Qué llevar'],['normas','Normas']].map(x=>`<a href="#p03-${x[0]}" data-act="scroll" data-arg="${x[0]}">${x[1]}</a>`).join('')}</div>
  ${sec('programa','Programa',(S.fest==='pospuesto'?alertBox('warn','Festival pospuesto','El programa se actualizará con la nueva fecha.'):'')+programa())}
  ${sec('estaciones','Recorre el festival',estaciones())}
  ${sec('pasaporte','Tu pasaporte musical',pasaporte())}
@@ -2708,7 +2693,6 @@ const ACT={
   ntog(a){const [pid,o]=String(a).split('|');const q=PQ(+pid);q[o]=q[o]>0?0:1;UI.addErr=null;UI.refocus=null;render();const b=document.querySelector(`[data-act=ntog][data-arg="${pid}|${o}"]`);if(b)b.focus()},
   nqty(a){const [pid,o,d]=String(a).split('|');const q=PQ(+pid);q[o]=Math.max(0,Math.min(20,(q[o]||0)+(+d)));UI.addErr=null;render();const b=document.querySelector(`[data-act=nqty][data-arg="${pid}|${o}|${d}"]`);if(b&&!b.disabled)b.focus();else{const t=document.querySelector(`[data-act=ntog][data-arg="${pid}|${o}"]`);if(t)t.focus()}},
   dn(a){S.noche=a==='1';save();render();const b=document.querySelector(`[data-act=dn][data-arg="${a}"]`);if(b)b.focus({preventScroll:true})},
-  mapSel(a){UI.mapSel=a;render();const b=document.querySelector(`.mapa-l [data-arg="${a}"]`);if(b&&document.activeElement&&document.activeElement.closest('.mapa-l'))b.focus()},
   pcolor(a){const [id,c]=String(a).split('|');UI.sel=UI.sel||{};UI.sel[id]=UI.sel[id]||{};UI.sel[id].Color=c;UI.addErr=null;render()},
  menu(){UI.menu=!UI.menu;render()},
  gscroll(d){const g=document.querySelector('.gantt');if(g)g.scrollBy({left:(+d)*Math.max(240,g.clientWidth*.6),behavior:false?'auto':'smooth'})},

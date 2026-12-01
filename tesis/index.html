@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Versión digital de la tesis «Campaña publicitaria para incentivar la diversidad musical dominicana mediante festivales» · ITLA · Somos Buena Música.">
+<meta property="og:title" content="Somos Buena Música · Tesis de grado">
+<meta property="og:description" content="Hojea la versión digital del ejemplar impreso.">
+<meta property="og:image" content="https://somosbuenamusica.com/tesis/og.jpg">
+<meta property="og:url" content="https://somosbuenamusica.com/tesis/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E29312">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Somos Buena Música · Tesis</title>
 <style>
 /* VOICE: objeto impreso dentro del mundo de la marca; la tesis es la protagonista.
@@ -35,19 +43,18 @@ svg.i{display:block;width:100%;height:100%;fill:currentColor}
 .stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .stk{position:absolute;display:grid;place-items:center;background-image:var(--grain);box-shadow:var(--edge),0 10px 24px rgba(0,0,0,.3);transition:opacity .4s}
 .stk.c{border-radius:50%}
-.stk.t{border-radius:var(--org);font:700 var(--fs,26px)/.95 "BM";text-transform:uppercase;text-align:center;padding:14px 18px 10px}
+.stk.t{white-space:nowrap;padding-inline:12px !important;border-radius:var(--org);font:700 var(--fs,26px)/.95 "BM";text-transform:uppercase;text-align:center;padding:14px 18px 10px}
 .stk .ic{width:58%;height:58%}
 .book{position:relative;width:calc(var(--pw)*2);height:var(--ph);transition:transform 1s cubic-bezier(.45,.05,.25,1)}
 .book::before{content:"";position:absolute;left:var(--shl,0);right:var(--shr,0);top:calc(var(--o)*-1);bottom:calc(var(--o)*-1);box-shadow:0 34px 60px rgba(0,0,0,.5),0 12px 20px rgba(0,0,0,.3);border-radius:4px;transition:left 1s,right 1s}
-.leaf{position:absolute;left:50%;top:0;width:var(--pw);height:var(--ph);transform-origin:left center;transform-style:preserve-3d;will-change:transform}
+.leaf{position:absolute;left:50%;top:0;width:var(--pw);height:var(--ph);transform-origin:left center;transform-style:preserve-3d}
 .leaf.board{top:calc(var(--o)*-1);width:calc(var(--pw) + var(--o));height:calc(var(--ph) + var(--o)*2)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#f3e6d2}
 .face.back{transform:rotateY(180deg)}
 .face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.paper::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
+.paper::after{content:"";position:absolute;inset:0;pointer-events:none}
 .front.paper::after{background:linear-gradient(90deg,rgba(255,255,255,0) 2.5%,rgba(255,255,255,.085) 6%,rgba(255,255,255,0) 15%),radial-gradient(140% 100% at 85% 0%,rgba(255,255,255,.05),rgba(255,255,255,0) 60%)}
 .back.paper::after{background:linear-gradient(270deg,rgba(255,255,255,0) 2.5%,rgba(255,255,255,.085) 6%,rgba(255,255,255,0) 15%),radial-gradient(140% 100% at 15% 0%,rgba(255,255,255,.05),rgba(255,255,255,0) 60%)}
-.gl{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.5) 50%,rgba(255,255,255,0) 65%);background-size:300% 100%;mix-blend-mode:soft-light}
 .front.paper::before,.back.paper::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none}
 .front.paper::before{background:linear-gradient(90deg,rgba(0,0,0,.28) 0,rgba(0,0,0,.08) 3.5%,rgba(0,0,0,0) 9%)}
 .back.paper::before{background:linear-gradient(270deg,rgba(0,0,0,.28) 0,rgba(0,0,0,.08) 3.5%,rgba(0,0,0,0) 9%)}
@@ -137,7 +144,7 @@ const placeStk = bookW => {
   const st = document.getElementById('stage'), W = st.clientWidth, H = st.clientHeight, margin = (W - bookW) / 2 - 30;
   stkBox.querySelectorAll('.stk').forEach(el => { const s = STK[+el.dataset.i];
     const w = Math.min(H * s.d * (s.c ? 1 : 1.5), margin * (s.c ? .8 : .9)), h = s.c ? w : w * .58;
-    el.style.width = w + 'px'; el.style.height = h + 'px'; el.style.setProperty('--fs', Math.round(h * .25) + 'px');
+    el.style.width = w + 'px'; el.style.height = h + 'px'; el.style.setProperty('--fs', Math.round(Math.min(h * .25, (w - 30) / 7.4)) + 'px');
     el.style.left = (s.s ? W - margin - 14 + (margin - w) * s.fx : 14 + (margin - w) * s.fx) + 'px';
     el.style.top = Math.min(H * s.y, H - h - 8) + 'px'; el.style.display = margin > 90 ? 'grid' : 'none'; });
 };
@@ -158,21 +165,22 @@ const cover = `<div class="cv">
 </div>`;
 // hojas: tapa (portada | guarda pegada), hojas de papel, tapa trasera (guarda pegada | contraportada)
 const L = [];
-L.push({ board: true, f: `<div class="face front cloth cover"><div class="groove"></div>${cover}<div class="sh"></div><div class="gl"></div></div>`,
-  b: `<div class="face back cloth"><div class="paste paper back"><img data-src="${img(2)}" alt="Guarda"></div><div class="sh"></div><div class="gl"></div></div>` });
+L.push({ board: true, f: `<div class="face front cloth cover"><div class="groove"></div>${cover}<div class="sh"></div></div>`,
+  b: `<div class="face back cloth"><div class="paste paper back"><img data-src="${img(2)}" alt="Guarda"></div><div class="sh"></div></div>` });
 for (let p = 3; p <= LAST; p += 2) {
   const q = p + 1 <= LAST ? img(p + 1) : img(3);
-  L.push({ f: `<div class="face front paper"><img data-src="${img(p)}" alt="Página ${p}"><div class="sh"></div><div class="gl"></div></div>`,
-    b: `<div class="face back paper"><img data-src="${q}" alt="${p + 1 <= LAST ? 'Página ' + (p + 1) : 'Guarda'}"><div class="sh"></div><div class="gl"></div></div>` });
+  L.push({ f: `<div class="face front paper"><img data-src="${img(p)}" alt="Página ${p}"><div class="sh"></div></div>`,
+    b: `<div class="face back paper"><img data-src="${q}" alt="${p + 1 <= LAST ? 'Página ' + (p + 1) : 'Guarda'}"><div class="sh"></div></div>` });
 }
-L.push({ board: true, f: `<div class="face front cloth"><div class="paste paper front"><img data-src="${img(2)}" alt="Guarda"></div><div class="sh"></div><div class="gl"></div></div>`,
-  b: `<div class="face back cloth"><div class="groove"></div><div class="sh"></div><div class="gl"></div></div>` });
+L.push({ board: true, f: `<div class="face front cloth"><div class="paste paper front"><img data-src="${img(2)}" alt="Guarda"></div><div class="sh"></div></div>`,
+  b: `<div class="face back cloth"><div class="groove"></div><div class="sh"></div></div>` });
 const N = L.length, book = document.getElementById('book');
 const els = L.map(l => { const d = document.createElement('div'); d.className = 'leaf' + (l.board ? ' board' : ''); d.innerHTML = l.f + l.b; book.appendChild(d); return d; });
 const ang = els.map(() => 0);          // ángulo de cada hoja: 0 = a la derecha, 180 = a la izquierda
-let cur = 0, pw = 0, anim = null;
+let cur = 0, pw = 0, anim = null, one = false, side = 1;   // one: vista de una página; side: 0 izquierda, 1 derecha
 const cl = document.getElementById('cl'), cr = document.getElementById('cr');
-const label = c => c === 0 ? 'Portada' : c === N ? 'Contraportada' : c === 1 ? 'Guarda · pág. 3' : c === N - 1 ? 'Guardas finales' : `Págs. ${2 * c}–${2 * c + 1} de ${LAST}`;
+const labelOne = c => c === 0 ? 'Portada' : c === N ? 'Contraportada' : side === 0 ? (c === 1 ? 'Guarda' : c === N - 1 ? 'Guarda final' : `Pág. ${2 * c} de ${LAST}`) : (c === N - 1 ? 'Guarda final' : `Pág. ${2 * c + 1} de ${LAST}`);
+const label = c => one ? labelOne(c) : c === 0 ? 'Portada' : c === N ? 'Contraportada' : c === 1 ? 'Guarda · pág. 3' : c === N - 1 ? 'Guardas finales' : `Págs. ${2 * c}–${2 * c + 1} de ${LAST}`;
 const load = c => els.forEach((e, i) => { if (Math.abs(i - c) <= 4) e.querySelectorAll('img[data-src]').forEach(im => { im.src = im.dataset.src; im.removeAttribute('data-src'); }); });
 // hoja que se curva al pasar: la página de papel se dibuja en franjas verticales encadenadas,
 // cada una algo más girada que la anterior, así el borde libre se arrastra detrás del lomo como el papel real
@@ -214,15 +222,19 @@ const draw = (i, a, lift) => {
   else if (tnLeaf === i) curlOff();
   if (lift) { cr.style.opacity = a < 90 ? s * .8 : 0; cl.style.opacity = a > 90 ? s * .8 : 0; }
 };
-const settle = () => { curlOff(); cl.style.opacity = cr.style.opacity = 0; els.forEach((e, i) => draw(i, i < cur ? 180 : 0)); frame(); };
+// solo se pintan las hojas cercanas a la vista: menos capas para la tarjeta gráfica, sin parpadeos ni zonas negras
+const vis = () => els.forEach((e, i) => { e.style.visibility = (i >= cur - 2 && i <= cur + 1) || i === 0 || i === N - 1 ? '' : 'hidden'; });
+const settle = () => { curlOff(); cl.style.opacity = cr.style.opacity = 0; els.forEach((e, i) => draw(i, i < cur ? 180 : 0)); vis(); frame(); };
 const frame = () => {
-  book.style.transform = cur === 0 ? `translateX(${-pw / 2}px)` : cur === N ? `translateX(${pw / 2}px)` : 'none';
+  if (one) side = cur === 0 ? 1 : cur === N ? 0 : side;
+  book.style.transform = one ? `translateX(${side ? -pw / 2 : pw / 2}px)` : cur === 0 ? `translateX(${-pw / 2}px)` : cur === N ? `translateX(${pw / 2}px)` : 'none';
   book.style.setProperty('--shl', cur === 0 ? '50%' : '0'); book.style.setProperty('--shr', cur === N ? '50%' : '0');
   const o = parseFloat(getComputedStyle(book).getPropertyValue('--o')), ew = n => Math.min(o * .8, n * .22);
   document.getElementById('el').style.width = (cur > 0 && cur < N ? ew(Math.max(0, cur - 1)) : 0) + 'px';
   document.getElementById('er').style.width = (cur > 0 && cur < N ? ew(Math.max(0, N - 1 - cur)) : 0) + 'px';
   document.getElementById('lab').textContent = label(cur); document.getElementById('rng').value = cur;
   document.getElementById('prev').disabled = cur === 0; document.getElementById('next').disabled = cur === N;
+  document.getElementById('lab').textContent = label(cur);
 };
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 // anima una hoja de su ángulo actual a 0 o 180
@@ -233,23 +245,36 @@ const turn = (i, to, done) => {
   const step = t => { const k = Math.min(1, (t - t0) / dur); draw(i, from + (to - from) * ease(k), true); if (k < 1) anim.id = requestAnimationFrame(step); else { anim = null; done && done(); } };
   anim = { id: requestAnimationFrame(step), done: null };
 };
+// en vista de una página, avanzar primero desplaza a la página derecha del mismo pliego y luego pasa la hoja
+const step1 = d => {
+  if (!one) return go(cur + d);
+  if (anim) return;
+  if (d > 0) { if (cur > 0 && cur < N && side === 0) { side = 1; frame(); return; } if (cur < N) { side = 0; go(cur + 1); } }
+  else { if (cur > 0 && cur < N && side === 1) { side = 0; frame(); return; } if (cur > 0) { side = 1; go(cur - 1); } }
+};
 const go = (c, instant) => {
   c = Math.max(0, Math.min(N, c)); if (c === cur) return;
   document.getElementById('hint').style.opacity = 0;
-  if (instant || Math.abs(c - cur) > 1) { cur = c; load(cur); settle(); return; }
-  const fwd = c > cur, i = fwd ? cur : cur - 1; cur = c; load(cur); frame();
+  if (instant || Math.abs(c - cur) > 1) { cur = c; if (one) side = cur === 0 ? 1 : 0; load(cur); settle(); return; }
+  const fwd = c > cur, i = fwd ? cur : cur - 1; cur = c; load(cur);
+  els.forEach((e, j) => { if (Math.abs(j - i) <= 2) e.style.visibility = ''; }); frame();
   turn(i, fwd ? 180 : 0, settle);
 };
 const sizes = () => {
   const st = document.getElementById('stage'), W = st.clientWidth * (st.clientWidth > 1000 ? .8 : .94), H = st.clientHeight * .9, r = 1539 / 1189;
-  pw = Math.floor(Math.min(W / 2.06, H * r / 1.05)); const ph = Math.round(pw / r), o = Math.max(4, Math.round(pw * .018));
+  one = st.clientWidth < 700 && st.clientHeight > st.clientWidth * .9;
+  pw = Math.floor(one ? Math.min(st.clientWidth * .92, H * r / 1.05) : Math.min(W / 2.06, H * r / 1.05)); const ph = Math.round(pw / r), o = Math.max(4, Math.round(pw * .018));
   book.style.setProperty('--pw', pw + 'px'); book.style.setProperty('--ph', ph + 'px'); book.style.setProperty('--o', o + 'px');
-  placeStk(pw * 2 + o * 2);
+  placeStk(one ? 1e5 : pw * 2 + o * 2);
 };
 // arrastrar: el borde libre de la hoja sigue al dedo o al puntero
 let drag = null;
+let sw = null;
+document.getElementById('stage').addEventListener('pointerdown', e => { if (one) sw = { x: e.clientX, y: e.clientY }; });
+document.getElementById('stage').addEventListener('pointerup', e => { if (!one || !sw) return; const dx = e.clientX - sw.x; sw = null;
+  if (Math.abs(dx) > 40) step1(dx < 0 ? 1 : -1); else step1(e.clientX > innerWidth / 2 ? 1 : -1); });
 book.addEventListener('pointerdown', e => {
-  if (anim) return; const r = book.getBoundingClientRect(), spine = r.left + r.width / 2 + (cur === 0 ? 0 : 0);
+  if (anim || one) return; const r = book.getBoundingClientRect(), spine = r.left + r.width / 2 + (cur === 0 ? 0 : 0);
   const right = e.clientX > r.left + r.width / 2;
   const i = right ? cur : cur - 1; if (i < 0 || i >= N) return;
   drag = { i, right, x0: e.clientX, spine: r.left + r.width / 2, moved: false, t0: performance.now() };
@@ -286,15 +311,16 @@ const hoverPeel = e => {
 book.addEventListener('pointerleave', () => { if (peel !== null && !drag) { draw(peel, peel < cur ? 180 : 0); curlOff(); peel = null; cl.style.opacity = cr.style.opacity = 0; } });
 const rng = document.getElementById('rng'); rng.max = N;
 rng.addEventListener('input', () => go(+rng.value, true));
-document.getElementById('next').onclick = () => go(cur + 1);
-document.getElementById('prev').onclick = () => go(cur - 1);
+document.getElementById('next').onclick = () => step1(1);
+document.getElementById('prev').onclick = () => step1(-1);
 document.getElementById('fs').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} };
-addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'PageDown') go(cur + 1); if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(cur - 1); if (e.key === 'Home') go(0, true); if (e.key === 'End') go(N, true); });
+addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'PageDown') step1(1); if (e.key === 'ArrowLeft' || e.key === 'PageUp') step1(-1); if (e.key === 'Home') go(0, true); if (e.key === 'End') go(N, true); });
 // brillo del dorado según el puntero
-document.addEventListener('pointermove', e => book.style.setProperty('--sx', Math.round(e.clientX / innerWidth * 60 + 10) + '%'));
-const hint = document.getElementById('hint'), portrait = () => { if (innerWidth < innerHeight && innerWidth < 700) { hint.textContent = 'Gira el teléfono para ver el libro más grande'; hint.style.opacity = 1; } else hint.textContent = 'Arrastra la esquina de la página, haz clic o usa las flechas para hojear'; };
+const coverEl = book.querySelector('.cover');
+document.addEventListener('pointermove', e => { if (cur === 0) coverEl.style.setProperty('--sx', Math.round(e.clientX / innerWidth * 60 + 10) + '%'); });
+const hint = document.getElementById('hint'), portrait = () => { hint.textContent = one ? 'Desliza o toca los lados para pasar de página' : 'Arrastra la esquina de la página, haz clic o usa las flechas para hojear'; };
 addEventListener('resize', portrait); portrait();
-const ro = new ResizeObserver(() => { sizes(); settle(); });
+const ro = new ResizeObserver(() => { sizes(); portrait(); settle(); });
 ro.observe(document.getElementById('stage'));
 sizes(); load(0); settle();
 }
